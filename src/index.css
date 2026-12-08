@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  
+  /* Custom color variables */
+  --dark-color: #000000;
+  --light-color: #ffffff;
+  --primary-color: rgb(244, 166, 77);
+  --main-primary-color: rgb(242, 237, 111);
+  --secondary-color: rgb(222, 242, 172);
+  --third-color: rgb(216, 224, 213);
+  --fourth-color: rgb(165, 111, 231);
+  --fifth-color: rgb(239, 242, 235);
+  --text-dark: #1e293b;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--fifth-color);
+}
+
+/* Remove spinner from number inputs */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Dark mode styles */
+.dark {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+}
+
+.light {
+  background-color: var(--light-color);
+  color: var(--dark-color);
+}
+
+.signUp input::placeholder {
+  color: var(--primary-color);
+}
+
+
+.navBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: var(--fifth-color);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo */
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  font-weight: bold;
+  text-decoration: none;
+  margin-left: 23px;
+  font-size: 1.5rem;
+}
+
+/* Hamburger Button */
+.nav__menu__btn {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  z-index: 99;
+}
+
+/* Nav Links Container */
+.nav__links {
+  position: fixed;
+  top: 70px;
+  right: 0;
+  width: 40vw; 
+  background-color: var(--text-dark);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 5px;
+  gap: 2rem;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out, padding 0.28s ease;
+}
+
+/* When open */
+.nav__links.open {
+  transform: translateX(0);
+}
+
+/* Nav links */
+.nav__links a {
+  color: var(--white);
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav__links a:hover {
+  color: var(--fourth-color);
+}
+
+/* Active NavLink */
+.active {
+  background-color: var(--fourth-color);
+  color: var(--fifth-color);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* LOADING ANIMATION */
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  gap: 6px;
+}
+
+.loading span {
+  display: inline-block;
+  width: 4px;
+  height: 50px;
+  background-color: rgb(50, 111, 251);
+  animation: scale 0.9s ease-in-out infinite;
+}
+
+.loading span:nth-child(2) {
+  background-color: rgb(12, 168, 20);
+  animation-delay: 0.8s;
+}
+
+.loading span:nth-child(3) {
+  background-color: rgb(248, 252, 18);
+  animation-delay: -0.7s;
+}
+
+.loading span:nth-child(4) {
+  background-color: rgb(255, 213, 0);
+  animation-delay: -0.6s;
+}
+
+.loading span:nth-child(5) {
+  background-color: rgb(0, 145, 255);
+  animation-delay: -0.5s;
+}
+
+@keyframes scale {
+  0%, 40%, 100% {
+    transform: scaleY(0.05);
+  }
+  20% {
+    transform: scaleY(1);
+  }
+}
+
+/* RESPONSIVE STYLES */
+
+/* Desktop */
+@media (min-width: 768px) {
+  .nav__menu__btn {
+    display: none;
+  }
+
+  .nav__links {
+    position: static;
+    flex-direction: row;
+    background: transparent;
+    transform: none;
+    width: auto;
+    height: auto;
+    gap: 2rem;
+    color: var(--text-dark);
+  }
+
+  .nav__links a {
+    color: var(--text-dark);
+  }
+
+  .nav__links a:hover {
+    color: rgb(34, 60, 26);
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .nav__links.open {
+    background-color: whitesmoke;
+    padding-top: 1.5rem;  
+    padding-bottom: 1.5rem;
+    transform: translateX(0);
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  }
+}
+
