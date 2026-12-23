@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-// Set VITE_API_URL in your .env (e.g. http://localhost:5000/api/v1)
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1";
+import API_URL from "../lib/api.js";
 
 const waveSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='white' stroke-opacity='0.08' stroke-width='2'><path d='M0 40 Q40 0 80 40 T160 40'/><path d='M0 100 Q40 60 80 100 T160 100'/><circle cx='120' cy='130' r='18'/><circle cx='120' cy='130' r='10'/></g></svg>`;
 const wavePattern = `url("data:image/svg+xml,${encodeURIComponent(waveSvg)}")`;
