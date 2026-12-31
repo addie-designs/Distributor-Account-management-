@@ -2,6 +2,18 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Joi from "joi";
+import {
+  Building2,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  Loader2,
+  Check,
+  ShieldCheck,
+  History,
+  Beer,
+} from "lucide-react";
 
 import API_URL from "../lib/api.js";
 import { useAuth } from "../context/AuthContext";
@@ -17,9 +29,9 @@ const benefits = [
 ];
 
 const trust = [
-  { icon: "lock", label: "Encrypted passwords" },
-  { icon: "domain", label: "Data isolated per organization" },
-  { icon: "history", label: "Every action logged" },
+  { icon: ShieldCheck, label: "Encrypted passwords" },
+  { icon: Building2, label: "Data isolated per organization" },
+  { icon: History, label: "Every action logged" },
 ];
 
 const inputClass =
@@ -51,9 +63,10 @@ function Field({ label, icon, error, hint, children }) {
       </label>
 
       <div className="relative">
-        <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
           {icon}
         </span>
+
         {children}
       </div>
 
@@ -154,17 +167,14 @@ function Login() {
         throw new Error("The server returned an incomplete login response.");
       }
 
-      // AuthContext manages the authenticated application state.
       establishSession(data);
 
-      // Retain the organisation slug for the next login.
       localStorage.setItem("lastOrg", validatedData.organizationSlug);
 
       toast.success(
         `Welcome back, ${data.user.fullName?.split(" ")[0] || "User"}!`,
       );
 
-      // Return users to the protected page they originally requested.
       const destination = location.state?.from || "/dailySales";
 
       navigate(destination, { replace: true });
@@ -177,7 +187,6 @@ function Login() {
 
   return (
     <div className="min-h-screen pt-[70px] grid lg:grid-cols-2 bg-white dark:bg-slate-900">
-      {/* Left: green pitch panel */}
       <aside
         className="hidden lg:flex flex-col justify-between bg-green-800 text-white px-12 xl:px-20 py-14"
         style={{ backgroundImage: wavePattern }}
@@ -202,9 +211,7 @@ function Login() {
             {benefits.map((benefit) => (
               <li key={benefit} className="flex gap-3 items-start">
                 <span className="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-white text-green-800 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-base font-bold">
-                    check
-                  </span>
+                  <Check size={15} strokeWidth={3} />
                 </span>
 
                 <span className="text-white/95">{benefit}</span>
@@ -234,25 +241,24 @@ function Login() {
         </div>
 
         <div className="flex flex-wrap gap-x-8 gap-y-3 pt-10 text-xs font-bold uppercase tracking-wider text-white/80">
-          {trust.map((item) => (
-            <span key={item.label} className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-lg">
-                {item.icon}
+          {trust.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <span key={item.label} className="flex items-center gap-2">
+                <Icon size={18} />
+                {item.label}
               </span>
-              {item.label}
-            </span>
-          ))}
+            );
+          })}
         </div>
       </aside>
 
-      {/* Right: login form */}
       <main className="flex items-center justify-center px-6 py-12 sm:py-16">
         <div className="w-full max-w-md">
           <div className="lg:hidden mb-8 text-center">
             <div className="inline-flex w-14 h-14 rounded-full bg-green-800 text-white items-center justify-center">
-              <span className="material-symbols-outlined text-3xl">
-                sports_bar
-              </span>
+              <Beer size={30} />
             </div>
 
             <div className="mt-2 text-2xl font-extrabold tracking-tight text-green-800 dark:text-green-400">
@@ -271,7 +277,7 @@ function Login() {
           <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
             <Field
               label="Organization ID"
-              icon="domain"
+              icon={<Building2 size={18} />}
               error={errors.organizationSlug}
               hint="The short name shown when you registered."
             >
@@ -290,7 +296,7 @@ function Login() {
               />
             </Field>
 
-            <Field label="Email" icon="mail" error={errors.email}>
+            <Field label="Email" icon={<Mail size={18} />} error={errors.email}>
               <input
                 type="email"
                 name="email"
@@ -306,7 +312,11 @@ function Login() {
               />
             </Field>
 
-            <Field label="Password" icon="lock" error={errors.password}>
+            <Field
+              label="Password"
+              icon={<LockKeyhole size={18} />}
+              error={errors.password}
+            >
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
@@ -327,9 +337,7 @@ function Login() {
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-green-700 transition-colors"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                <span className="material-symbols-outlined text-xl">
-                  {showPassword ? "visibility_off" : "visibility"}
-                </span>
+                {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
             </Field>
 
@@ -340,7 +348,7 @@ function Login() {
             >
               {loading ? (
                 <>
-                  <span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                  <Loader2 size={18} className="animate-spin" />
                   Logging in...
                 </>
               ) : (

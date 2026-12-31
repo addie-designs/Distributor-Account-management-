@@ -2,6 +2,22 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Joi from "joi";
+import {
+  UserRound,
+  Store,
+  Mail,
+  Phone,
+  LockKeyhole,
+  Check,
+  ShieldCheck,
+  Building2,
+  History,
+  Beer,
+  CircleCheck,
+  Copy,
+  Eye,
+  EyeOff,
+} from "lucide-react";
 
 import API_URL from "../lib/api.js";
 import { useAuth } from "../context/AuthContext";
@@ -23,9 +39,9 @@ const stats = [
 ];
 
 const trust = [
-  { icon: "lock", label: "Encrypted passwords" },
-  { icon: "domain", label: "Data isolated per organization" },
-  { icon: "history", label: "Every action logged" },
+  { icon: LockKeyhole, label: "Encrypted passwords" },
+  { icon: Building2, label: "Data isolated per organization" },
+  { icon: History, label: "Every action logged" },
 ];
 
 const strengthLabels = ["Too weak", "Weak", "Fair", "Good", "Strong"];
@@ -106,9 +122,10 @@ function Field({ label, icon, error, hint, children }) {
       </label>
 
       <div className="relative">
-        <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl pointer-events-none">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
           {icon}
         </span>
+
         {children}
       </div>
 
@@ -330,14 +347,16 @@ function SignUp() {
         </div>
 
         <div className="flex flex-wrap gap-x-8 gap-y-3 pt-10 text-xs font-bold uppercase tracking-wider text-white/80">
-          {trust.map((item) => (
-            <span key={item.label} className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-lg">
-                {item.icon}
+          {trust.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <span key={item.label} className="flex items-center gap-2">
+                <Icon size={18} />
+                {item.label}
               </span>
-              {item.label}
-            </span>
-          ))}
+            );
+          })}
         </div>
       </aside>
 
@@ -417,7 +436,11 @@ function SignUp() {
               </p>
 
               <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
-                <Field label="Full name" icon="person" error={errors.fullName}>
+                <Field
+                  label="Full name"
+                  icon={<UserRound size={18} />}
+                  error={errors.fullName}
+                >
                   <input
                     name="fullName"
                     value={form.fullName}
@@ -434,7 +457,7 @@ function SignUp() {
 
                 <Field
                   label="Business name"
-                  icon="storefront"
+                  icon={<Store size={18} />}
                   error={errors.organizationName}
                 >
                   <input
@@ -451,7 +474,11 @@ function SignUp() {
                   />
                 </Field>
 
-                <Field label="Email" icon="mail" error={errors.email}>
+                <Field
+                  label="Email"
+                  icon={<Mail size={18} />}
+                  error={errors.email}
+                >
                   <input
                     type="email"
                     name="email"
@@ -469,7 +496,7 @@ function SignUp() {
 
                 <Field
                   label="Phone (optional)"
-                  icon="call"
+                  icon={<Phone size={18} />}
                   error={errors.phone}
                 >
                   <input
@@ -488,7 +515,11 @@ function SignUp() {
                 </Field>
 
                 <div>
-                  <Field label="Password" icon="lock" error={errors.password}>
+                  <Field
+                    label="Password"
+                    icon={<LockKeyhole size={18} />}
+                    error={errors.password}
+                  >
                     <input
                       type={showPassword ? "text" : "password"}
                       name="password"
@@ -512,7 +543,11 @@ function SignUp() {
                       }
                     >
                       <span className="material-symbols-outlined text-xl">
-                        {showPassword ? "visibility_off" : "visibility"}
+                        {showPassword ? (
+                          <EyeOff size={19} />
+                        ) : (
+                          <Eye size={19} />
+                        )}
                       </span>
                     </button>
                   </Field>
@@ -541,7 +576,7 @@ function SignUp() {
 
                 <Field
                   label="Confirm password"
-                  icon="lock_reset"
+                  icon={<LockKeyhole size={18} />}
                   error={errors.confirmPassword}
                 >
                   <input
